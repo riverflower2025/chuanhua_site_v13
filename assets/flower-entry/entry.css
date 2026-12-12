@@ -1,0 +1,20 @@
+/* 右下角插花入口：往下讀，花一枝一枝插進瓶子 */
+.fe{position:fixed;right:clamp(14px,5vw,96px);bottom:clamp(18px,8vh,72px);z-index:1250;display:block;width:170px;height:290px;color:#4A5A7C;text-decoration:none;font-family:"Noto Serif TC",serif;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;translate:0 14px;transform:translateY(calc(var(--up,0px)*-1)) scale(var(--s,1));transform-origin:100% 100%;transition:opacity .5s ease,translate .5s ease,visibility 0s .5s;pointer-events:none}
+.fe.show{opacity:1;visibility:visible;translate:none;transition:opacity .7s ease,translate .7s ease,visibility 0s}
+.fe img{display:block;-webkit-user-drag:none}
+.fe .v{position:absolute;left:50%;bottom:34px;width:44px;margin-left:-22px}
+.fe .f{position:absolute;left:50%;bottom:116px;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--r)) translateY(-46px);opacity:0;transition:transform .7s cubic-bezier(.3,1.2,.5,1),opacity .25s}
+.fe .f.on{transform:translateX(-50%) rotate(var(--r));opacity:1}
+.fe .chip{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max-content;padding:5px 14px;border-radius:99px;background:rgba(255,254,251,.94);border:1px solid #E3DDD1;box-shadow:0 4px 14px rgba(90,80,60,.10);font-weight:600;letter-spacing:1.5px;font-size:15px;line-height:1.5;white-space:nowrap;transition:background .4s,color .4s}
+.fe.full .chip{background:#93323F;border-color:#93323F;color:#fff}
+.fe.hey .chip{animation:feHop 1s ease}
+/* 只有看得到的地方能點，花旁邊的空白不擋後面的內容 */
+.fe.show .chip,.fe.show .v,.fe.show .f.on{pointer-events:auto;cursor:pointer}
+.fe:focus-visible{outline:none}
+.fe:focus-visible .chip{outline:3px solid #5B6B92;outline-offset:3px}
+@keyframes feHop{0%,100%{transform:translateX(-50%)}40%{transform:translateX(-50%) translateY(-5px)}}
+@media(max-width:1500px){.fe.foot{--s:.76;right:4px}.fe.foot .chip{font-size:16.5px}}
+@media(max-width:760px){.fe,.fe.foot{--s:.62;right:20px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.fe .chip{font-size:21px;padding:6px 16px}}
+@media(max-height:560px){.fe,.fe.foot{--s:.58;bottom:14px}.fe .chip{font-size:21px;padding:6px 16px}}
+@media(prefers-reduced-motion:reduce){.fe,.fe *{animation:none!important;transition:none!important}}
+@media print{.fe{display:none}}
